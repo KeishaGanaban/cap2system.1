@@ -1,0 +1,455 @@
+-- phpMyAdmin SQL Dump
+-- version 4.6.5.2
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Nov 01, 2022 at 11:03 AM
+-- Server version: 5.6.21
+-- PHP Version: 5.6.3
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `hmisphp`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_accounts`
+--
+
+CREATE TABLE `his_accounts` (
+  `acc_id` int(200) NOT NULL,
+  `acc_name` varchar(200) DEFAULT NULL,
+  `acc_desc` text,
+  `acc_type` varchar(200) DEFAULT NULL,
+  `acc_number` varchar(200) DEFAULT NULL,
+  `acc_amount` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+--
+-- Dumping data for table `his_accounts`
+--
+
+INSERT INTO `his_accounts` (`acc_id`, `acc_name`, `acc_desc`, `acc_type`, `acc_number`, `acc_amount`) VALUES
+(1, 'Individual Retirement Account', '<p>IRA&rsquo;s are simply an account where you stash your money for retirement. The concept is pretty simple, your account balance is not taxed UNTIL you withdraw, at which point you pay the taxes there. This allows you to grow your account with interest without taxes taking away from the balance. The net result is you earn more money.</p>', 'Payable Account', '518703294', '25000'),
+(2, 'Equity Bank', '<p>Find <em>bank account</em> stock <em>images</em> in HD and millions of other royalty-free stock photos, illustrations and vectors in the Shutterstock collection. Thousands of new</p>', 'Receivable Account', '753680912', '12566'),
+(3, 'Test Account Name', '<p>This is a demo test</p>', 'Payable Account', '620157843', '1100');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_admin`
+--
+
+CREATE TABLE `his_admin` (
+  `ad_id` int(20) NOT NULL,
+  `ad_fname` varchar(200) DEFAULT NULL,
+  `ad_lname` varchar(200) DEFAULT NULL,
+  `ad_email` varchar(200) DEFAULT NULL,
+  `ad_pwd` varchar(200) DEFAULT NULL,
+  `ad_dpic` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_admin`
+--
+
+INSERT INTO `his_admin` (`ad_id`, `ad_fname`, `ad_lname`, `ad_email`, `ad_pwd`, `ad_dpic`) VALUES
+(1, 'System', 'Administrator', 'admin@mail.com', '4c7f5919e957f354d57243d37f223cf31e9e7181', 'doc-icon.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_assets`
+--
+
+CREATE TABLE `his_assets` (
+  `asst_id` int(20) NOT NULL,
+  `asst_name` varchar(200) DEFAULT NULL,
+  `asst_desc` longtext,
+  `asst_vendor` varchar(200) DEFAULT NULL,
+  `asst_status` varchar(200) DEFAULT NULL,
+  `asst_dept` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_docs`
+--
+
+CREATE TABLE `his_docs` (
+  `doc_id` int(20) NOT NULL,
+  `doc_fname` varchar(200) DEFAULT NULL,
+  `doc_lname` varchar(200) DEFAULT NULL,
+  `doc_email` varchar(200) DEFAULT NULL,
+  `doc_pwd` varchar(200) DEFAULT NULL,
+  `doc_dept` varchar(200) DEFAULT NULL,
+  `doc_number` varchar(200) DEFAULT NULL,
+  `doc_dpic` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_docs`
+--
+
+INSERT INTO `his_docs` (`doc_id`, `doc_fname`, `doc_lname`, `doc_email`, `doc_pwd`, `doc_dept`, `doc_number`, `doc_dpic`) VALUES
+(5, 'Aletha', 'White', 'aletha@mail.com', 'dce0b27ba675df41e9cc07af80ec59c475810824', 'Laboratory', 'BKTWQ', 'defaultimg.jpg'),
+(6, 'Felipe', 'Sab-it', 'bryan@mail.com', '55c3b5386c486feb662a0785f340938f518d547f', 'Surgery | Theatre', 'YDS7L', 'user-default-2-min.png'),
+(12, 'Jessica', 'Spencer', 'jessica@mail.com', 'dce0b27ba675df41e9cc07af80ec59c475810824', 'Accounting', '5VIFT', 'usric.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_equipments`
+--
+
+CREATE TABLE `his_equipments` (
+  `eqp_id` int(20) NOT NULL,
+  `eqp_code` varchar(200) DEFAULT NULL,
+  `eqp_name` varchar(200) DEFAULT NULL,
+  `eqp_vendor` varchar(200) DEFAULT NULL,
+  `eqp_desc` longtext,
+  `eqp_dept` varchar(200) DEFAULT NULL,
+  `eqp_status` varchar(200) DEFAULT NULL,
+  `eqp_qty` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_equipments`
+--
+
+INSERT INTO `his_equipments` (`eqp_id`, `eqp_code`, `eqp_name`, `eqp_vendor`, `eqp_desc`, `eqp_dept`, `eqp_status`, `eqp_qty`) VALUES
+(2, '178640239', 'TestTubes', 'Casio', '<p>Testtubes are used to perform lab tests--</p>', 'Laboratory', 'Functioning', '700000'),
+(3, '052367981', 'Surgical Robot', 'Nexus', '<p>Surgical Robots aid in surgey process.</p>', 'Surgical | Theatre', 'Functioning', '100');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_laboratory`
+--
+
+CREATE TABLE `his_laboratory` (
+  `lab_id` int(20) NOT NULL,
+  `lab_pat_name` varchar(200) DEFAULT NULL,
+  `lab_pat_ailment` varchar(200) DEFAULT NULL,
+  `lab_pat_number` varchar(200) DEFAULT NULL,
+  `lab_pat_tests` longtext,
+  `lab_pat_results` longtext,
+  `lab_number` varchar(200) DEFAULT NULL,
+  `lab_date_rec` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_laboratory`
+--
+
+INSERT INTO `his_laboratory` (`lab_id`, `lab_pat_name`, `lab_pat_ailment`, `lab_pat_number`, `lab_pat_tests`, `lab_pat_results`, `lab_number`, `lab_date_rec`) VALUES
+(1, 'Lorem Ipsum ', 'Flu', '7EW0L', '<ul><li><a href=\"https://www.medicalnewstoday.com/articles/179211.php\">Non-steroidal anti-inflammatory drugs</a> (NSAIDs) such as <a href=\"https://www.medicalnewstoday.com/articles/161255.php\">aspirin</a> or ibuprofen can help bring a fever down. These are available to purchase over-the-counter or <a target=\"_blank\" href=\"https://amzn.to/2qp3d0b\">online</a>. However, a mild fever may be helping combat the bacterium or virus that is causing the infection. It may not be ideal to bring it down.</li><li>If the fever has been caused by a bacterial infection, the doctor may prescribe an <a href=\"https://www.medicalnewstoday.com/articles/10278.php\">antibiotic</a>.</li><li>If a fever has been caused by a cold, which is caused by a viral infection, NSAIDs may be used to relieve uncomfortable symptoms. Antibiotics have no effect against viruses and will not be prescribed by your doctor for a viral infection.</li></ul>', '<ul><li>If the fever has been caused by a bacterial infection, the doctor may prescribe an <a href=\"https://www.medicalnewstoday.com/articles/10278.php\">antibiotic</a>.</li><li>If a fever has been caused by a cold, which is caused by a viral infection, NSAIDs may be used to relieve uncomfortable symptoms. Antibiotics have no effect against viruses and will not be prescribed by your doctor for a viral infection.</li></ul>', 'K67PL', '2020-01-12 13:32:07'),
+(2, 'Mart Developers', 'Fever', '6P8HJ', '<ul><li>Body temperature</li><li>Blood</li><li>Stool</li><li>Urine</li></ul>', '<ul><li>Body Temperature 67 Degree Celcious(Abnormal)</li><li>Blood - Malaria Bacterial Tested Postive</li><li>Stool - Mucus tested postive</li><li>Urine -Urea Level were 20% higher than normal</li></ul><p><strong>Fever Tested Positive</strong></p>', '9DMN5', '2020-01-12 13:41:07'),
+(3, 'John Doe', 'Malaria', 'RAV6C', '<p><strong>Pain areas: </strong>in the abdomen or muscles</p><p><strong>Whole body: </strong>chills, fatigue, fever, night sweats, shivering, or sweating</p><p><strong>Gastrointestinal: </strong>diarrhoea, nausea, or vomiting</p><p><strong>Also common: </strong>fast heart rate, headache, mental confusion, or pallor</p>', '<p><strong>Pain areas: </strong>in the abdomen or muscles -Tested Positive</p><p><strong>Whole body: </strong>chills, fatigue, fever, night sweats, shivering, or sweating - Tested Positive</p><p><strong>Gastrointestinal: </strong>diarrhoea, nausea, or vomiting - Tested Positive</p><p>&nbsp;</p>', '90ZNX', '2020-01-13 12:31:48'),
+(4, 'Cynthia Connolly', 'Demo Test', '3Z14K', '<p>demo demo demo demo</p>', '<p>54545</p>', 'G0VZU', '2022-10-20 17:48:05'),
+(5, 'Christine Moore', 'Demo Test', '4TLG0', '<ol><li>Test One</li><li>Test Two</li><li>Test Three</li><li>Test Four</li><li>Test Five</li></ol>', '<ol><li>Result One</li><li>Result Two</li><li>Result Three</li></ol>', 'RA4UM', '2022-10-22 11:01:11');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_medical_records`
+--
+
+CREATE TABLE `his_medical_records` (
+  `mdr_id` int(20) NOT NULL,
+  `mdr_number` varchar(200) DEFAULT NULL,
+  `mdr_pat_name` varchar(200) DEFAULT NULL,
+  `mdr_pat_adr` varchar(200) DEFAULT NULL,
+  `mdr_pat_age` varchar(200) DEFAULT NULL,
+  `mdr_pat_ailment` varchar(200) DEFAULT NULL,
+  `mdr_pat_number` varchar(200) DEFAULT NULL,
+  `mdr_pat_prescr` longtext,
+  `mdr_date_rec` timestamp(4) NOT NULL DEFAULT CURRENT_TIMESTAMP(4) ON UPDATE CURRENT_TIMESTAMP(4)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_medical_records`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_patients`
+--
+
+CREATE TABLE `his_patients` (
+  `pat_id` int(20) NOT NULL,
+  `pat_fname` varchar(200) DEFAULT NULL,
+  `pat_lname` varchar(200) DEFAULT NULL,
+  `pat_dob` varchar(200) DEFAULT NULL,
+  `pat_age` varchar(200) DEFAULT NULL,
+  `pat_number` varchar(200) DEFAULT NULL,
+  `pat_addr` varchar(200) DEFAULT NULL,
+  `pat_phone` varchar(200) DEFAULT NULL,
+  `pat_type` varchar(200) DEFAULT NULL,
+  `pat_location` varchar(200) DEFAULT NULL,
+  `pat_dr` varchar(200) DEFAULT NULL,
+  `pat_rd` varchar(200) DEFAULT NULL,
+  `cons` varchar(200) DEFAULT NULL,
+  `pat_date_joined` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  `symptoms` varchar(200) DEFAULT NULL,
+  `pat_discharge_status` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+INSERT INTO `his_patients` 
+(`pat_id`, `pat_fname`, `pat_lname`, `pat_dob`, `pat_age`, `pat_number`, `pat_addr`, `pat_phone`, `pat_type`, `pat_location`, `pat_dr`, `pat_rd`, `cons`, `pat_date_joined`, `symptoms`, `pat_discharge_status`) 
+VALUES
+(1, 'John', 'Doe', '1990-05-10', '35', '1234567890', '123 Main St', '9876543210', 'Male', 'Benguet', '2023-05-11', '2023-05-11', 'Migraine', '2023-05-11', 'Cold', 'Active'),
+(2, 'Jane', 'Smith', '1985-08-15', '40', '0987654321', '456 Oak St', '1122334455', 'Female', 'Benguet', '2023-05-11', '2023-05-11', 'Migraine', '2023-05-11', 'Cold', 'Active');
+
+
+CREATE TABLE `his_prescriptions` (
+  `pres_id` int(200) NOT NULL,
+  `pres_pat_name` varchar(200) DEFAULT NULL,
+  `pres_pat_age` varchar(200) DEFAULT NULL,
+  `pres_pat_number` varchar(200) DEFAULT NULL,
+  `pres_number` varchar(200) DEFAULT NULL,
+  `pres_pat_addr` varchar(200) DEFAULT NULL,
+  `pres_pat_type` varchar(200) DEFAULT NULL,
+  `pres_date` timestamp(4) NOT NULL DEFAULT CURRENT_TIMESTAMP(4) ON UPDATE CURRENT_TIMESTAMP(4),
+  `pres_pat_ailment` varchar(200) DEFAULT NULL,
+  `pres_ins` longtext
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_prescriptions`
+--
+
+INSERT INTO `his_prescriptions` (`pres_id`, `pres_pat_name`, `pres_pat_age`, `pres_pat_number`, `pres_number`, `pres_pat_addr`, `pres_pat_type`, `pres_date`, `pres_pat_ailment`, `pres_ins`) VALUES
+(3, 'Mart Developers', '23', '6P8HJ', 'J9DC6', '127001 LocalHost', 'InPatient', '2020-01-11 12:32:39.6963', 'Fever', '<ul><li><a href=\"https://www.medicalnewstoday.com/articles/179211.php\">Non-steroidal anti-inflammatory drugs</a> (NSAIDs) such as <a href=\"https://www.medicalnewstoday.com/articles/161255.php\">aspirin</a> or ibuprofen can help bring a fever down. These are available to purchase over-the-counter or <a target=\"_blank\" href=\"https://amzn.to/2qp3d0b\">online</a>. However, a mild fever may be helping combat the bacterium or virus that is causing the infection. It may not be ideal to bring it down.</li><li>If the fever has been caused by a bacterial infection, the doctor may prescribe an <a href=\"https://www.medicalnewstoday.com/articles/10278.php\">antibiotic</a>.</li><li>If a fever has been caused by a cold, which is caused by a viral infection, NSAIDs may be used to relieve uncomfortable symptoms. Antibiotics have no effect against viruses and will not be prescribed by your doctor for a viral infection.</li></ul>'),
+(4, 'John Doe', '30', 'RAV6C', 'HZQ8J', '12 900 NYE', 'OutPatient', '2020-01-11 13:08:46.7368', 'Malaria', '<ul><li>Combination of atovaquone and proguanil (Malarone)</li><li>Quinine sulfate (Qualaquin) with doxycycline (Vibramycin, Monodox, others)</li><li>Mefloquine.</li><li>Primaquine phosphate.</li></ul>'),
+(5, 'Lorem Ipsum', '10', '7EW0L', 'HQC3D', '12 9001 Machakos', 'OutPatient', '2020-01-13 12:19:30.3702', 'Flu', '<ul><li><a href=\"https://www.google.com/search?client=firefox-b-e&amp;sxsrf=ACYBGNRW3vlJoag6iJInWVOTtTG_HUTedA:1578917913108&amp;q=flu+decongestant&amp;stick=H4sIAAAAAAAAAOMQFeLQz9U3SK5MTlbiBLGMktNzcnYxMRosYhVIyylVSElNzs9LTy0uScwrAQBMMnd5LgAAAA&amp;sa=X&amp;ved=2ahUKEwjRhNzKx4DnAhUcBGMBHYs1A24Q0EAwFnoECAwQHw\">Decongestant</a></li><li>Relieves nasal congestion, swelling and runny nose.</li><li><a href=\"https://www.google.com/search?client=firefox-b-e&amp;sxsrf=ACYBGNRW3vlJoag6iJInWVOTtTG_HUTedA:1578917913108&amp;q=flu+cough+medicine&amp;stick=H4sIAAAAAAAAAOMQFeLQz9U3SK5MTlbiBLEM89IsLHYxMRosYhVKyylVSM4vTc9QyE1NyUzOzEsFAA_gu9IwAAAA&amp;sa=X&amp;ved=2ahUKEwjRhNzKx4DnAhUcBGMBHYs1A24Q0EAwFnoECAwQIA\">Cough medicine</a></li><li>Blocks the cough reflex. Some may thin and loosen mucus, making it easier to clear from the airways.</li><li><a href=\"https://www.google.com/search?client=firefox-b-e&amp;sxsrf=ACYBGNRW3vlJoag6iJInWVOTtTG_HUTedA:1578917913108&amp;q=flu+nonsteroidal+anti-inflammatory+drug&amp;stick=H4sIAAAAAAAAAOMQFeLQz9U3SK5MTlYCs0yzCit3MTEaLGJVT8spVcjLzysuSS3Kz0xJzFFIzCvJ1M3MS8tJzM1NLMkvqlRIKSpNBwByUiYhRAAAAA&amp;sa=X&amp;ved=2ahUKEwjRhNzKx4DnAhUcBGMBHYs1A24Q0EAwFnoECAwQIQ\">Nonsteroidal anti-inflammatory drug</a></li><li>Relieves pain, decreases inflammation and reduces fever.</li><li><a href=\"https://www.google.com/search?client=firefox-b-e&amp;sxsrf=ACYBGNRW3vlJoag6iJInWVOTtTG_HUTedA:1578917913108&amp;q=flu+analgesic&amp;stick=H4sIAAAAAAAAAOMQFeLQz9U3SK5MTlZiB7EqDSx3MTEaLGLlTcspVUjMS8xJTy3OTAYAbecS9ikAAAA&amp;sa=X&amp;ved=2ahUKEwjRhNzKx4DnAhUcBGMBHYs1A24Q0EAwFnoECAwQIg\">Analgesic</a></li><li>Relieves pain.</li><li><a href=\"https://www.google.com/search?client=firefox-b-e&amp;sxsrf=ACYBGNRW3vlJoag6iJInWVOTtTG_HUTedA:1578917913108&amp;q=flu+antiviral+drug&amp;stick=H4sIAAAAAAAAAOMQFeLQz9U3SK5MTlYCs1KMC0x2MTEaLGIVSsspVUjMK8ksyyxKzFFIKSpNBwDBFxlOLwAAAA&amp;sa=X&amp;ved=2ahUKEwjRhNzKx4DnAhUcBGMBHYs1A24Q0EAwFnoECAwQIw\">Antiviral drug</a></li><li>Reduces viruses&#39; ability to replicate.</li></ul>'),
+(6, 'Christine Moore', '28', '4TLG0', '09Y2P', '117 Bleecker Street', 'InPatient', '2022-10-22 10:57:10.7496', 'Demo Test', '<ol><li>This is a demo prescription.</li><li>This is a second demo prescription.</li><li>And this one&#39;s third!</li></ol>');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_pwdresets`
+--
+
+CREATE TABLE `his_pwdresets` (
+  `id` int(20) NOT NULL,
+  `email` varchar(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_surgery`
+--
+
+CREATE TABLE `his_surgery` (
+  `s_id` int(200) NOT NULL,
+  `s_number` varchar(200) DEFAULT NULL,
+  `s_doc` varchar(200) DEFAULT NULL,
+  `s_pat_number` varchar(200) DEFAULT NULL,
+  `s_pat_name` varchar(200) DEFAULT NULL,
+  `s_pat_ailment` varchar(200) DEFAULT NULL,
+  `s_pat_date` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  `s_pat_status` varchar(200) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_surgery`
+--
+
+INSERT INTO `his_surgery` (`s_id`, `s_number`, `s_doc`, `s_pat_number`, `s_pat_name`, `s_pat_ailment`, `s_pat_date`, `s_pat_status`) VALUES
+(2, '8KQWD', 'Martin Mbithi', 'RAV6C', 'John Doe', 'Malaria', '2020-01-13 08:50:10.649889', 'Successful'),
+(3, '7K18R', 'Bryan Arreola', '3Z14K', 'Cynthia Connolly', 'Demo Test', '2022-10-18 17:26:44.053571', 'Successful'),
+(4, 'ECF62', 'Bryan Arreola', '4TLG0', 'Christine Moore', 'Demo Test', '2022-10-22 11:03:33.765255', 'Successful');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `his_vitals`
+--
+
+CREATE TABLE `his_vitals` (
+  `vit_id` int(20) NOT NULL,
+  `vit_number` varchar(200) DEFAULT NULL,
+  `vit_pat_number` varchar(200) DEFAULT NULL,
+  `vit_bodytemp` varchar(200) DEFAULT NULL,
+  `vit_heartpulse` varchar(200) DEFAULT NULL,
+  `vit_resprate` varchar(200) DEFAULT NULL,
+  `vit_bloodpress` varchar(200) DEFAULT NULL,
+  `vit_daterec` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `his_vitals`
+--
+
+INSERT INTO `his_vitals` (`vit_id`, `vit_number`, `vit_pat_number`, `vit_bodytemp`, `vit_heartpulse`, `vit_resprate`, `vit_bloodpress`, `vit_daterec`) VALUES
+(3, '1KB9V', '3Z14K', '38', '77', '12', '90/60', '2022-10-18 17:10:16.904915'),
+(4, 'ELYOM', 'BKTWQ', '38', '88', '12', '110/80', '2022-10-18 01:49:55.814783'),
+(5, 'AL0J8', 'YDS7L', '36', '72', '15', '90/60', '2022-10-18 17:42:17.500662'),
+(6, 'MS2OJ', '4TLG0', '37', '70', '15', '120/80', '2022-10-22 11:01:52.148658');
+
+
+
+
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `his_accounts`
+--
+ALTER TABLE `his_accounts`
+  ADD PRIMARY KEY (`acc_id`);
+
+--
+-- Indexes for table `his_admin`
+--
+ALTER TABLE `his_admin`
+  ADD PRIMARY KEY (`ad_id`);
+
+--
+-- Indexes for table `his_assets`
+--
+ALTER TABLE `his_assets`
+  ADD PRIMARY KEY (`asst_id`);
+
+--
+-- Indexes for table `his_docs`
+--
+ALTER TABLE `his_docs`
+  ADD PRIMARY KEY (`doc_id`);
+
+--
+-- Indexes for table `his_equipments`
+--
+ALTER TABLE `his_equipments`
+  ADD PRIMARY KEY (`eqp_id`);
+
+--
+-- Indexes for table `his_laboratory`
+--
+ALTER TABLE `his_laboratory`
+  ADD PRIMARY KEY (`lab_id`);
+
+--
+-- Indexes for table `his_medical_records`
+--
+ALTER TABLE `his_medical_records`
+  ADD PRIMARY KEY (`mdr_id`);
+
+--
+-- Indexes for table `his_patients`
+--
+ALTER TABLE `his_patients`
+  ADD PRIMARY KEY (`pat_id`);
+
+
+--
+-- Indexes for table `his_prescriptions`
+--
+ALTER TABLE `his_prescriptions`
+  ADD PRIMARY KEY (`pres_id`);
+
+--
+-- Indexes for table `his_pwdresets`
+--
+ALTER TABLE `his_pwdresets`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `his_surgery`
+--
+ALTER TABLE `his_surgery`
+  ADD PRIMARY KEY (`s_id`);
+
+--
+-- Indexes for table `his_vitals`
+--
+ALTER TABLE `his_vitals`
+  ADD PRIMARY KEY (`vit_id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `his_accounts`
+--
+ALTER TABLE `his_accounts`
+  MODIFY `acc_id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+--
+-- AUTO_INCREMENT for table `his_admin`
+--
+ALTER TABLE `his_admin`
+  MODIFY `ad_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+--
+-- AUTO_INCREMENT for table `his_assets`
+--
+ALTER TABLE `his_assets`
+  MODIFY `asst_id` int(20) NOT NULL AUTO_INCREMENT;
+--
+-- AUTO_INCREMENT for table `his_docs`
+--
+ALTER TABLE `his_docs`
+  MODIFY `doc_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+--
+-- AUTO_INCREMENT for table `his_equipments`
+--
+ALTER TABLE `his_equipments`
+  MODIFY `eqp_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+--
+-- AUTO_INCREMENT for table `his_laboratory`
+--
+ALTER TABLE `his_laboratory`
+  MODIFY `lab_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+--
+-- AUTO_INCREMENT for table `his_medical_records`
+--
+ALTER TABLE `his_medical_records`
+  MODIFY `mdr_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+--
+-- AUTO_INCREMENT for table `his_patients`
+--
+ALTER TABLE `his_patients`
+  MODIFY `pat_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `his_prescriptions`
+--
+ALTER TABLE `his_prescriptions`
+  MODIFY `pres_id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+--
+-- AUTO_INCREMENT for table `his_pwdresets`
+--
+ALTER TABLE `his_pwdresets`
+  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT;
+--
+-- AUTO_INCREMENT for table `his_surgery`
+--
+ALTER TABLE `his_surgery`
+  MODIFY `s_id` int(200) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+--
+-- AUTO_INCREMENT for table `his_vitals`
+--
+ALTER TABLE `his_vitals`
+  MODIFY `vit_id` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  
+  
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
